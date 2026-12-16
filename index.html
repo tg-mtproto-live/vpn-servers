@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KiberVPN — Рабочие VPN-серверы без WARP</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Segoe UI,-apple-system,Roboto,Arial,sans-serif;background:#0f172a;color:#e2e8f0;margin:16px}
+h1{margin:0 0 6px;font-size:20px}
+.meta{color:#94a3b8;margin-bottom:14px;font-size:13px;line-height:1.5}
+.subcard{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.subttl{font-size:13px;color:#93c5fd;margin-bottom:8px;font-weight:600}
+.subrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.subrow code{background:#0b1220;padding:7px 10px;border-radius:6px;flex:1;min-width:200px;word-break:break-all;font-size:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.tab{padding:6px 12px;border-radius:8px;background:#1e293b;color:#cbd5e1;border:1px solid #334155;cursor:pointer;font-size:13px}
+.tab.active{background:#2563eb;color:#fff;border-color:#2563eb}
+.search{padding:7px 12px;border-radius:8px;background:#1e293b;color:#e2e8f0;border:1px solid #334155;font-size:13px;min-width:190px;flex:1;max-width:300px}
+.wrap{overflow-x:auto;border-radius:10px}
+table{width:100%;border-collapse:collapse;background:#1e293b;border-radius:10px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid #334155;text-align:left;font-size:13px;white-space:nowrap}
+th{background:#0b1220;color:#93c5fd}
+code{color:#cbd5e1}
+.badge{padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+.vless{background:#065f46;color:#6ee7b7}
+.hysteria2{background:#4c1d95;color:#ddd6fe}
+.trojan{background:#78350f;color:#fcd34d}
+.vmess{background:#1e3a8a;color:#93c5fd}
+.tuic{background:#701a75;color:#f5d0fe}
+.btn{display:inline-block;padding:7px 12px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;border:0;cursor:pointer;font-size:13px;text-align:center}
+.btn:hover{background:#1d4ed8}
+.copy{background:#334155}
+.copy:hover{background:#475569}
+@media (max-width:720px){
+  body{margin:10px}
+  .wrap{overflow-x:visible}
+  table,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{background:#1e293b;border:1px solid #334155;border-radius:12px;margin-bottom:12px;padding:8px 12px}
+  td{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #293548;padding:6px 0;white-space:normal;gap:10px}
+  td::before{content:attr(data-label);color:#94a3b8;font-size:12px;flex-shrink:0}
+  td.actions{border-bottom:0;padding-top:10px;gap:8px}
+  td.actions::before{display:none}
+  td.actions .btn{flex:1;margin:0;padding:10px 8px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<h1>KiberVPN — Рабочие VPN-серверы без WARP</h1>
+<div class="meta">Обновлено: 16.12.2026 16:33:07 | Живых: 4 из 2621 (VLESS: 3 | Hysteria2: 1) | Проверены напрямую без WARP (YT + TG + DC)</div>
+<div class='subcard'><div class='subttl'>Ссылка подписки (v2rayNG / Hiddify / Happ / Streisand / NekoBox):</div><div class='subrow'><code>https://tg-mtproto-live.github.io/vpn-servers/sub64.txt</code><button class='btn' onclick="cp(this,'https://tg-mtproto-live.github.io/vpn-servers/sub64.txt')">Копировать подписку</button><a class='btn copy' href='https://tg-mtproto-live.github.io/vpn-servers/sub.txt' target='_blank'>sub.txt</a></div></div>
+<div class="bar">
+  <button class="tab active" onclick="flt('ALL',this)">Все</button>
+  <button class="tab" onclick="flt('VLESS',this)">VLESS</button>
+  <button class="tab" onclick="flt('Hysteria2',this)">Hysteria2</button>
+  <button class="tab" onclick="flt('Trojan',this)">Trojan</button>
+  <button class="tab" onclick="flt('VMess',this)">VMess</button>
+  <input class="search" type="search" placeholder="Поиск (страна, IP, протокол)..." oninput="srch(this.value)">
+</div>
+<div class="wrap">
+<table>
+<thead><tr><th>#</th><th>Протокол</th><th>Страна</th><th>Скорость</th><th>Пинг</th><th>Адрес</th><th>Действие</th></tr></thead>
+<tbody><tr data-proto='VLESS' data-search='vless us 109.66.98.237'><td data-label='#'>1</td><td data-label='Протокол'><span class='badge vless'>VLESS</span></td><td data-label='Страна'>US</td><td data-label='Скорость'><b>8.4 Мбит/с</b></td><td data-label='Пинг'><b>1390 ms</b></td><td data-label='Адрес'><code>109.66.98.237:25336</code></td><td class='actions'><button class='btn' onclick="cp(this,'vless://eb49d7c0-b97f-470a-86eb-323587467980@109.66.98.237:25336?type=grpc&amp;security=reality&amp;pbk=thpva6AKawoGN-yTuPIf4X2coLyJgUFNEc68wVPhCE0&amp;sid=d5f229ca5b84385c&amp;sni=cdn-us.floweb.club&amp;fp=firefox&amp;serviceName=assets#VLESS%20%7C%20US%20%7C%208.4Mbps')">Копировать ключ</button></td></tr>
+<tr data-proto='Hysteria2' data-search='hysteria2 de 143.246.139.172'><td data-label='#'>2</td><td data-label='Протокол'><span class='badge hysteria2'>Hysteria2</span></td><td data-label='Страна'>DE</td><td data-label='Скорость'><b>0.6 Мбит/с</b></td><td data-label='Пинг'><b>3143 ms</b></td><td data-label='Адрес'><code>143.246.139.172:3478</code></td><td class='actions'><button class='btn' onclick="cp(this,'hy2://NS7FURzCx_K7nfa50vG69q3qEUjgj5jy@143.246.139.172:3478?sni=germanone.lahey.one#HYSTERIA2%20%7C%20DE%20%7C%200.6Mbps')">Копировать ключ</button></td></tr>
+<tr data-proto='VLESS' data-search='vless nl 185.86.147.241'><td data-label='#'>3</td><td data-label='Протокол'><span class='badge vless'>VLESS</span></td><td data-label='Страна'>NL</td><td data-label='Скорость'><b>0.5 Мбит/с</b></td><td data-label='Пинг'><b>1149 ms</b></td><td data-label='Адрес'><code>185.86.147.241:443</code></td><td class='actions'><button class='btn' onclick="cp(this,'vless://82184549-5d03-4c86-bdac-e55a6c74bd12@185.86.147.241:443?type=tcp&amp;security=reality&amp;pbk=1V__35VyFTXeyxkk0_IyLXJxDPv7KeRs44Nr1_SLZ18&amp;sid=59eee550a1014198&amp;sni=cindercore.dev&amp;fp=firefox&amp;flow=xtls-rprx-vision#VLESS%20%7C%20NL%20%7C%200.5Mbps')">Копировать ключ</button></td></tr>
+<tr data-proto='VLESS' data-search='vless nl f96eb7fd66d4.salzivo.ir'><td data-label='#'>4</td><td data-label='Протокол'><span class='badge vless'>VLESS</span></td><td data-label='Страна'>NL</td><td data-label='Скорость'><b>0.0 Мбит/с</b></td><td data-label='Пинг'><b>3524 ms</b></td><td data-label='Адрес'><code>f96eb7fd66d4.salzivo.ir:5531</code></td><td class='actions'><button class='btn' onclick="cp(this,'vless://05295050-c3de-46a0-a563-96314ac6f5e8@f96eb7fd66d4.salzivo.ir:5531?type=tcp&amp;security=reality&amp;pbk=2OuZJuGEcFH3briNXZhKUPmvyDbq86JHdGRi5s-vEwg&amp;sid=67d105061597d8aa&amp;sni=www.hetzner.com&amp;fp=chrome#VLESS%20%7C%20NL%20%7C%203524ms')">Копировать ключ</button></td></tr></tbody>
+</table>
+</div>
+<script>
+var curProto='ALL',curQ='';
+function applyFilter(){
+  var rows=document.querySelectorAll('tbody tr[data-proto]');
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i];
+    var pOk=(curProto==='ALL'||r.getAttribute('data-proto')===curProto);
+    var qOk=(!curQ||r.getAttribute('data-search').indexOf(curQ)!==-1);
+    r.style.display=(pOk&&qOk)?'':'none';
+  }
+}
+function flt(p,b){
+  curProto=p;
+  var tabs=document.querySelectorAll('.tab');
+  for(var i=0;i<tabs.length;i++)tabs[i].classList.remove('active');
+  b.classList.add('active');
+  applyFilter();
+}
+function srch(v){curQ=(v||'').trim().toLowerCase();applyFilter();}
+function cp(btn,t){
+  function ok(){var o=btn.textContent;btn.textContent='Скопировано!';setTimeout(function(){btn.textContent=o;},1500);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(ok,function(){fb();});
+  }else{fb();}
+  function fb(){
+    var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';
+    document.body.appendChild(a);a.focus();a.select();
+    try{document.execCommand('copy');ok();}catch(e){}
+    document.body.removeChild(a);
+  }
+}
+</script>
+</body>
+</html>
